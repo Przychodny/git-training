@@ -1,6 +1,6 @@
 package pl.przychod.gittraining.service.operations;
 
-import lombok.experimental.UtilityClass;
+import org.springframework.stereotype.Service;
 import pl.przychod.gittraining.model.Request;
 import pl.przychod.gittraining.model.Response;
 
@@ -8,10 +8,11 @@ import java.util.Comparator;
 
 import static pl.przychod.gittraining.service.operations.StringOperationSupport.strings;
 
-@UtilityClass
-public class BiggestAsciiCodeOperation {
+@Service("find-string-with-the-biggest-ascii-code")
+public class BiggestAsciiCodeOperation implements StringOperation {
 
-    public static Response<String> findStringWithTheBiggestAsciiCode(Request<?> request) {
+    @Override
+    public Response<String> execute(Request<?> request) {
         String result = strings(request)
                 .max(Comparator.comparingInt(word -> word.chars().sum()))
                 .orElseThrow();
