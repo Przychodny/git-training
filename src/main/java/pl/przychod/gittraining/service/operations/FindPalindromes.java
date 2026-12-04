@@ -1,6 +1,6 @@
 package pl.przychod.gittraining.service.operations;
 
-import lombok.experimental.UtilityClass;
+import org.springframework.stereotype.Service;
 import pl.przychod.gittraining.model.Request;
 import pl.przychod.gittraining.model.Response;
 
@@ -9,12 +9,11 @@ import java.util.Objects;
 
 import static pl.przychod.gittraining.service.operations.StringOperationSupport.strings;
 
-@UtilityClass
-public class FindPalindromes {
+@Service("find-palindromes")
+public class FindPalindromes implements StringOperation {
 
-    //Napisz metodę, która dla przekazanej listy Stringów zwróci te, które są palindromami.
-
-    public static Response<List<String>> findPalindromes(Request<?> request) {
+    @Override
+    public Response<?> execute(Request<?> request) {
         List<String> palindromes = strings(request)
                 .filter(Objects::nonNull)
                 .filter(FindPalindromes::isPalindrome)
