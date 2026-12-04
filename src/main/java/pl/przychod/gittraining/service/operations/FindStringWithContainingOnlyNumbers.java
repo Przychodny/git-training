@@ -1,6 +1,6 @@
 package pl.przychod.gittraining.service.operations;
 
-import lombok.experimental.UtilityClass;
+import org.springframework.stereotype.Service;
 import pl.przychod.gittraining.model.Request;
 import pl.przychod.gittraining.model.Response;
 
@@ -9,18 +9,19 @@ import java.util.Objects;
 
 import static pl.przychod.gittraining.service.operations.StringOperationSupport.strings;
 
-@UtilityClass
-public class FindStringWithContainingOnlyNumbers {
+@Service("find-strings-with-containing-only-numbers")
+public class FindStringWithContainingOnlyNumbers implements StringOperation {
 
-    public static Response<List<String>> findStringsWithContainingOnlyNumbers(Request<?> request) {
+    @Override
+    public Response<List<String>> execute(Request<?> request) {
         List<String> result = strings(request)
                 .filter(Objects::nonNull)
-                .filter(FindStringWithContainingOnlyNumbers::hasOnlyNumbers)
+                .filter(this::hasOnlyNumbers)
                 .toList();
         return new Response<>(result);
     }
 
-    private static boolean hasOnlyNumbers(String string) {
+    private boolean hasOnlyNumbers(String string) {
         return string.matches("^-?\\d+(\\.\\d+)?$");
     }
 }
